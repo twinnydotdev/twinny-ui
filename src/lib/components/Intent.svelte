@@ -84,6 +84,9 @@
       Everything else is on the <a href="/">home page</a>: features, the team gateway, security and
       <a href="/#pricing">pricing</a>.
     </p>
+    {#each intent.related ?? [] as [href, anchor]}
+      <p class="fine">See also: <a {href}>{anchor}</a>.</p>
+    {/each}
   </div>
 </section>
 

@@ -24,6 +24,8 @@ export interface Intent {
   /** Docs page for the details, relative to URL_DOCS. */
   doc: string
   docLabel: string
+  /** [href, anchor]: related pages, linked under the questions. */
+  related?: [string, string][]
 }
 
 const TEAM_POINT: [string, string] = [
@@ -182,7 +184,7 @@ export const INTENTS: Intent[] = [
       'AI code completion, chat and review on a network with no internet at all. The extension, the gateway and the licence check all work offline. Open source, free for five developers.',
     h1: 'Works on a network with no internet. All of it.',
     intro:
-      'Every part of twinny runs without an internet connection: the extension in VS Code, the model server it talks to, the team gateway, and the licence check, which is a signature verified against a public key built into the gateway. Nothing phones home because there is nothing to phone.',
+      'Yes, an AI coding assistant can run with no internet at all. Every part of twinny works offline: the extension in VS Code, the model server it talks to, the team gateway, and the licence check, which is a signature verified against a public key built into the gateway. Nothing phones home because there is nothing to phone.',
     steps: [
       'Bring the extension in as a VSIX and the model weights on whatever medium your network allows. Install a model server on a machine inside.',
       'Run twinny-server on that machine: one process, no dependencies, a config file. Give each developer a key from the admin page.',
@@ -218,10 +220,26 @@ export const INTENTS: Intent[] = [
       [
         'What about updates?',
         'twinny never checks for them. You bring a new VSIX or a new twinny-server package in when you choose to.'
+      ],
+      [
+        'Does an offline AI code assistant still do completion, chat and workspace search?',
+        'Yes, with a local model server. Completion, chat and the workspace index with its reranker all run on your own machines, with nothing sent outside.'
+      ],
+      [
+        'Which model servers work without internet?',
+        'Any that runs inside the network: Ollama, llama.cpp, LM Studio, or vLLM and other OpenAI-compatible servers for a shared GPU box. Bring the model weights in once; nothing is downloaded after that.'
+      ],
+      [
+        'Can pull requests be reviewed on an air-gapped network?',
+        'Yes, if the git host is inside too. The gateway reviews pull requests from Gitea or Forgejo, self-managed GitLab and GitHub Enterprise Server by setting the host URL, using a model on your own server. The pull-request plugins are a licence feature.'
       ]
     ],
     doc: 'teams/gateway/',
-    docLabel: 'Running a gateway'
+    docLabel: 'Running a gateway',
+    related: [
+      ['/for/code-review-agents', 'self-hosted AI code review agents for your pull requests'],
+      ['/with/llama-cpp', 'llama.cpp in VS Code']
+    ]
   },
   {
     kind: 'for',
@@ -271,7 +289,8 @@ export const INTENTS: Intent[] = [
       ]
     ],
     doc: 'teams/policy/',
-    docLabel: 'Team policy in the docs'
+    docLabel: 'Team policy in the docs',
+    related: [['/for/air-gapped', 'an offline AI code assistant for networks with no internet']]
   },
   {
     kind: 'from',
@@ -428,7 +447,8 @@ export const INTENTS: Intent[] = [
       ]
     ],
     doc: 'teams/plugins/',
-    docLabel: 'Plugins in the docs'
+    docLabel: 'Plugins in the docs',
+    related: [['/for/air-gapped', 'air-gapped AI code review with no internet access']]
   }
 ]
 
