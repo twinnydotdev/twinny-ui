@@ -290,7 +290,11 @@ export const INTENTS: Intent[] = [
     ],
     doc: 'teams/policy/',
     docLabel: 'Team policy in the docs',
-    related: [['/for/air-gapped', 'an offline AI code assistant for networks with no internet']]
+    related: [
+      ['/security', 'every connection twinny can make and what it stores'],
+      ['/for/code-review-agents', 'pull request review that stays inside your network'],
+      ['/for/air-gapped', 'an offline AI code assistant for networks with no internet']
+    ]
   },
   {
     kind: 'from',
@@ -341,7 +345,8 @@ export const INTENTS: Intent[] = [
       ]
     ],
     doc: 'providers/overview/',
-    docLabel: 'Providers in the docs'
+    docLabel: 'Providers in the docs',
+    related: [['/with/llama-cpp', 'setting up llama-server for autocomplete and chat']]
   },
   {
     kind: 'from',
@@ -392,7 +397,8 @@ export const INTENTS: Intent[] = [
       ]
     ],
     doc: 'features/agent-mode/',
-    docLabel: 'Agent mode in the docs'
+    docLabel: 'Agent mode in the docs',
+    related: [['/with/ollama', 'using Ollama models from VS Code']]
   },
   {
     // Facts from ../twinny-docs/src/content/docs/teams/plugins.md (auto-review, auto-post, triage).
@@ -448,7 +454,10 @@ export const INTENTS: Intent[] = [
     ],
     doc: 'teams/plugins/',
     docLabel: 'Plugins in the docs',
-    related: [['/for/air-gapped', 'air-gapped AI code review with no internet access']]
+    related: [
+      ['/for/air-gapped', 'air-gapped AI code review with no internet access'],
+      ['/security', 'what the gateway and its git plugins connect to, on the security page']
+    ]
   }
 ]
 

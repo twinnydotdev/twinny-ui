@@ -182,7 +182,10 @@ export const RIVALS: Rival[] = [
         `One that only talks to a model server on your network. Tabnine does this on its enterprise tier. twinny does it for everyone: an open-source VS Code extension plus twinny-server, a team gateway with keys, usage and policy, free for ${FREE_SEATS} developers and $${PRICE_TEAM} a seat after that.`
       ]
     ],
-    related: [['/vs/github-copilot', 'a self-hosted Copilot alternative']]
+    related: [
+      ['/vs/github-copilot', 'a self-hosted Copilot alternative'],
+      ['/for/code-review-agents', 'background agents that review pull requests on your own GPU']
+    ]
   },
   // Read on 2026-11-27: windsurf.com/pricing and /enterprise redirect to devin.ai/pricing and
   // devin.ai/enterprise; docs.devin.ai/desktop/getting-started (package now devin-desktop, Devin
